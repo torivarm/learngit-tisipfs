@@ -191,6 +191,7 @@ body {
 /* ===== REVEAL SECTIONS ===== */
 .section-block {
   display: none;
+  scroll-margin-top: 68px; /* 52px topbar + 16px luft */
 }
 .section-block.visible {
   display: block;
@@ -282,6 +283,7 @@ body {
 
 /* ===== QUIZ ===== */
 .quiz-block {
+  scroll-margin-top: 68px;
   background: var(--white);
   border: 1px solid var(--gray-200);
   border-radius: var(--radius);
