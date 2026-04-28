@@ -5,6 +5,305 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Del 3 – Opprette repo og VS Code | Lær GitHub</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ===== OS-veksler ===== */
+    .os-toggle {
+      display: flex;
+      gap: .35rem;
+      margin-bottom: .85rem;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      padding: .25rem;
+      width: fit-content;
+    }
+    .os-btn {
+      padding: .35rem .9rem;
+      border: none;
+      border-radius: 4px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--gray-600);
+      transition: all .15s;
+      font-family: var(--font);
+    }
+    .os-btn.active { background: var(--white); color: var(--gray-900); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+    .os-panel { display: none; }
+    .os-panel.visible { display: block; }
+
+    /* ===== Terminal / kommando-blokk ===== */
+    .cmd-block {
+      background: #1b1f23;
+      border-radius: var(--radius);
+      padding: .85rem 1.1rem;
+      margin: .75rem 0;
+      position: relative;
+      overflow-x: auto;
+    }
+    .cmd-block .cmd-label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: #8b949e;
+      margin-bottom: .4rem;
+    }
+    .cmd-block code {
+      display: block;
+      font-family: 'Cascadia Code', 'Fira Mono', 'Consolas', monospace;
+      font-size: .9rem;
+      color: #e6edf3;
+      white-space: pre;
+    }
+    .cmd-block code .prompt { color: #3fb950; user-select: none; }
+    .cmd-block code .comment { color: #8b949e; }
+
+    .copy-btn {
+      position: absolute;
+      top: .6rem;
+      right: .6rem;
+      background: #30363d;
+      border: 1px solid #484f58;
+      border-radius: 4px;
+      color: #8b949e;
+      font-size: .75rem;
+      padding: .2rem .55rem;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all .15s;
+    }
+    .copy-btn:hover { background: #484f58; color: #e6edf3; }
+    .copy-btn.copied { color: #3fb950; border-color: #3fb950; }
+
+    /* ===== Stegvise instruksjoner ===== */
+    .instruction-steps {
+      counter-reset: istep;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      margin: .75rem 0;
+    }
+    .instruction-step {
+      display: flex;
+      gap: .85rem;
+      align-items: flex-start;
+      font-size: .93rem;
+      line-height: 1.55;
+    }
+    .instruction-step .istep-num {
+      counter-increment: istep;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-size: .75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: .15rem;
+    }
+    .instruction-step .istep-body strong { display: block; }
+
+    /* ===== Skjermbildekort (illustrasjon med tekst) ===== */
+    .screenshot-mock {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin: .75rem 0;
+      font-size: .88rem;
+    }
+    .screenshot-mock .mock-bar {
+      background: var(--gray-200);
+      border-radius: 4px 4px 0 0;
+      padding: .35rem .75rem;
+      margin: -.75rem -1rem .75rem;
+      font-size: .78rem;
+      color: var(--gray-600);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .screenshot-mock .mock-bar .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      display: inline-block;
+    }
+    .mock-ui-row {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .3rem 0;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: .87rem;
+    }
+    .mock-ui-row:last-child { border-bottom: none; }
+    .mock-ui-row .label { color: var(--gray-600); min-width: 120px; }
+    .mock-ui-row .val { font-weight: 600; color: var(--gray-900); }
+    .mock-field {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+      margin: .3rem 0;
+    }
+    .mock-field label { font-size: .8rem; color: var(--gray-600); font-weight: 600; }
+    .mock-field .field-box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 4px;
+      padding: .35rem .6rem;
+      font-size: .87rem;
+      color: var(--gray-900);
+    }
+    .mock-radio {
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+      padding: .25rem 0;
+      font-size: .87rem;
+    }
+    .mock-radio input { margin-top: .2rem; flex-shrink: 0; }
+
+    /* ===== Metode-velger (alternativ A / B) ===== */
+    .method-tabs {
+      display: flex;
+      gap: .35rem;
+      margin-bottom: .85rem;
+      border-bottom: 2px solid var(--gray-200);
+    }
+    .method-tab {
+      padding: .45rem 1rem;
+      border: none;
+      background: transparent;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      font-family: var(--font);
+      transition: all .15s;
+    }
+    .method-tab.active { color: var(--blue-dark); border-bottom-color: var(--blue); }
+    .method-panel { display: none; }
+    .method-panel.visible { display: block; animation: fadeIn .3s ease; }
+
+    /* ===== VS Code-illustrasjon ===== */
+    .vscode-mock {
+      background: #1e1e1e;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: .75rem 0;
+      font-size: .83rem;
+    }
+    .vscode-titlebar {
+      background: #323233;
+      padding: .4rem .75rem;
+      font-size: .75rem;
+      color: #cccccc;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .vscode-body {
+      display: flex;
+      min-height: 140px;
+    }
+    .vscode-sidebar {
+      background: #252526;
+      width: 180px;
+      padding: .5rem .4rem;
+      flex-shrink: 0;
+      border-right: 1px solid #333;
+    }
+    .vscode-sidebar-title {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: #bbb;
+      padding: .3rem .4rem;
+      margin-bottom: .3rem;
+    }
+    .vscode-file {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .2rem .4rem;
+      color: #d4d4d4;
+      border-radius: 3px;
+      font-size: .8rem;
+    }
+    .vscode-file:hover { background: #2a2d2e; }
+    .vscode-file .file-icon { font-size: .85rem; }
+    .vscode-editor {
+      flex: 1;
+      padding: .75rem 1rem;
+      color: #d4d4d4;
+      font-family: 'Cascadia Code','Fira Mono','Consolas',monospace;
+      font-size: .82rem;
+      line-height: 1.7;
+    }
+    .vscode-editor .ln { color: #5a5a5a; user-select: none; margin-right: .75rem; }
+    .vscode-editor .kw { color: #569cd6; }
+    .vscode-editor .str { color: #ce9178; }
+    .vscode-editor .h1c { color: #4ec9b0; }
+
+    .vscode-scm {
+      background: #252526;
+      width: 200px;
+      border-left: 1px solid #333;
+      padding: .5rem .5rem;
+      flex-shrink: 0;
+    }
+    .vscode-scm-title {
+      font-size: .7rem;
+      text-transform: uppercase;
+      color: #bbb;
+      padding: .2rem .4rem .5rem;
+      letter-spacing: .07em;
+    }
+    .vscode-scm-input {
+      background: #3c3c3c;
+      border-radius: 3px;
+      padding: .35rem .5rem;
+      color: #cccccc;
+      font-size: .78rem;
+      margin-bottom: .4rem;
+      font-style: italic;
+    }
+    .vscode-scm-btn {
+      background: #0078d4;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      padding: .3rem .5rem;
+      font-size: .75rem;
+      width: 100%;
+      text-align: center;
+      margin-bottom: .5rem;
+      cursor: default;
+    }
+    .vscode-change {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .2rem .4rem;
+      font-size: .78rem;
+      color: #d4d4d4;
+    }
+    .vscode-change .ch-badge {
+      font-size: .65rem;
+      padding: .1em .35em;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .ch-m { background: #1a7f37; color: white; }
+    .ch-u { background: #0969da; color: white; }
+  </style>
 </head>
 <body>
 
@@ -30,25 +329,871 @@
 </header>
 
 <main class="page-wrapper">
+
   <div class="part-header">
     <div class="part-badge">Del 3 av 4</div>
     <h1>Praktisk: opprette repo og koble til VS Code</h1>
-    <p class="lead">Kommer snart. Fullfør Del 2 først!</p>
+    <p class="lead">Nå gjør vi det selv. Du oppretter ditt første repository på GitHub og åpner det i Visual Studio Code på maskinen din — steg for steg.</p>
   </div>
-  <div class="card">
-    <p>Denne delen er under utvikling og vil snart være tilgjengelig.</p>
+
+  <!-- Progress dots -->
+  <div class="steps-nav" id="steps-nav">
+    <div class="step-dot active"  title="Intro og forutsetninger"></div>
+    <div class="step-dot" title="Opprett GitHub-konto"></div>
+    <div class="step-dot" title="Opprett ditt første repository"></div>
+    <div class="step-dot" title="Installer Git"></div>
+    <div class="step-dot" title="Klon repositoryet til maskinen"></div>
+    <div class="step-dot" title="Åpne i VS Code og utforsk SCM"></div>
+    <div class="step-dot" title="Gjør en endring og push"></div>
+    <div class="step-dot" title="Quiz"></div>
+    <div class="step-dot" title="Oppsummering"></div>
   </div>
+
+  <!-- ======================================================
+       SECTION 0 – Intro og hva du trenger
+  ====================================================== -->
+  <div class="section-block visible" data-section="0" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">🛠️</span> Hva vi skal gjøre — og hva du trenger</h2>
+      <p>
+        I denne delen går vi fra teori til praksis. Etter at du er ferdig,
+        har du et ekte repository på GitHub og har koblet det til VS Code på din maskin.
+      </p>
+
+      <p><strong>Reisen ser slik ut:</strong></p>
+      <div class="flow-steps" style="margin-bottom:1rem">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-body"><strong>Opprett en GitHub-konto</strong> (hopp over om du allerede har en)</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-body"><strong>Lag ditt første repository</strong> på GitHub.com</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-body"><strong>Installer Git</strong> på maskinen din (én gang)</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">4</div>
+          <div class="step-body"><strong>Klon repositoryet</strong> ned til maskinen din</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">5</div>
+          <div class="step-body"><strong>Åpne i VS Code</strong> og gjør din første endring</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">6</div>
+          <div class="step-body"><strong>Commit og push</strong> — send endringen tilbake til GitHub</div>
+        </div>
+      </div>
+
+      <p><strong>Du trenger:</strong></p>
+      <ul>
+        <li>En datamaskin med internett (Windows eller Mac fungerer like bra)</li>
+        <li><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visual Studio Code</a> installert — gratis nedlasting</li>
+        <li>En gyldig e-postadresse for GitHub-registrering</li>
+      </ul>
+
+      <div class="info-box tip">
+        <strong>Ta det i ditt tempo</strong>
+        Bekreft hvert steg med knappen under før du går videre.
+        Om noe går feil, er det helt ufarlig — du jobber i ditt eget testrepository.
+      </div>
+    </div>
+
+    <button class="continue-btn visible">Start: opprett GitHub-konto →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 1 – Opprett GitHub-konto
+  ====================================================== -->
+  <div class="section-block" data-section="1" data-trigger="task">
+
+    <div class="click-task">
+      <div class="task-label">Steg 1 av 6 — Klikk-oppgave</div>
+      <h3>Opprett en GitHub-konto</h3>
+      <p style="margin-bottom:.85rem; font-size:.95rem; color:var(--gray-600)">
+        Har du allerede en konto? Logg inn og gå rett til «Jeg er ferdig»-knappen nedenfor.
+      </p>
+
+      <div class="instruction-steps">
+        <div class="instruction-step">
+          <div class="istep-num">1</div>
+          <div class="istep-body">
+            Gå til <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>
+            og klikk «Sign up for GitHub».
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">2</div>
+          <div class="istep-body">
+            Skriv inn e-postadressen din. Velg et passord og et brukernavn.
+            <br><em>Tips: brukernavnet vil vises i lenker til dine prosjekter — velg noe profesjonelt.</em>
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">3</div>
+          <div class="istep-body">
+            Bekreft e-postadressen din via lenken GitHub sender deg.
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">4</div>
+          <div class="istep-body">
+            Fullfør den korte oppstartsveiledningen (eller hopp over den).
+            Du er nå logget inn på GitHub.
+          </div>
+        </div>
+      </div>
+
+      <button class="task-confirm-btn">Jeg har en GitHub-konto og er logget inn ✓</button>
+      <div class="task-done-msg">Perfekt! La oss lage ditt første repository.</div>
+    </div>
+
+    <button class="continue-btn">Neste: opprett repository →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 2 – Opprett første repository
+  ====================================================== -->
+  <div class="section-block" data-section="2" data-trigger="task">
+
+    <div class="click-task">
+      <div class="task-label">Steg 2 av 6 — Klikk-oppgave</div>
+      <h3>Opprett ditt første repository</h3>
+      <p style="margin-bottom:.85rem; font-size:.95rem; color:var(--gray-600)">
+        Nå lager vi en prosjektmappe på GitHub. Følg stegene nøye — legg merke til alle valgene.
+      </p>
+
+      <div class="instruction-steps">
+        <div class="instruction-step">
+          <div class="istep-num">1</div>
+          <div class="istep-body">
+            Klikk på <strong>+</strong>-ikonet øverst til høyre på GitHub og velg
+            «<strong>New repository</strong>».
+            (Eller gå til <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>.)
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">2</div>
+          <div class="istep-body">
+            Fyll inn skjemaet slik:
+          </div>
+        </div>
+      </div>
+
+      <!-- Mockup av GitHub "New repository"-skjema -->
+      <div class="screenshot-mock">
+        <div class="mock-bar">
+          <span class="dot" style="background:#ff5f56"></span>
+          <span class="dot" style="background:#ffbd2e"></span>
+          <span class="dot" style="background:#27c93f"></span>
+          github.com/new
+        </div>
+        <div class="mock-field">
+          <label>Repository name *</label>
+          <div class="field-box">mitt-forste-repo</div>
+        </div>
+        <div class="mock-field">
+          <label>Description (valgfri)</label>
+          <div class="field-box" style="color:var(--gray-400)">Mitt første repository — laget i TISIP-kurset</div>
+        </div>
+        <div style="margin: .5rem 0 .3rem; font-size:.85rem; font-weight:600; color:var(--gray-600)">Synlighet</div>
+        <div class="mock-radio"><input type="radio" checked disabled> <span><strong>Public</strong> — alle kan se repositoryet</span></div>
+        <div class="mock-radio"><input type="radio" disabled> <span>Private — bare du og de du inviterer kan se det</span></div>
+        <div style="margin: .65rem 0 .3rem; font-size:.85rem; font-weight:600; color:var(--gray-600)">Initialiser</div>
+        <div class="mock-radio"><input type="checkbox" checked disabled> <span>✅ <strong>Add a README file</strong> — huk av denne!</span></div>
+      </div>
+
+      <div class="instruction-steps">
+        <div class="instruction-step">
+          <div class="istep-num">3</div>
+          <div class="istep-body">
+            Klikk den grønne knappen <strong>«Create repository»</strong> nederst på siden.
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">4</div>
+          <div class="istep-body">
+            Du er nå inne i ditt første repository! Du skal se en fil som heter
+            <code>README.md</code> — dette er standard velkomstfil for alle prosjekter.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box note" style="margin-top:.75rem">
+        <strong>Hvorfor huke av «Add a README file»?</strong>
+        Uten en README-fil vil repositoryet være tomt, og du kan ikke klone det
+        med én enkel kommando. Med README er det allerede et fungerende repo.
+      </div>
+
+      <button class="task-confirm-btn">Jeg har opprettet repositoryet «mitt-forste-repo» ✓</button>
+      <div class="task-done-msg">Utmerket! Du har nå et ekte repository på GitHub.</div>
+    </div>
+
+    <button class="continue-btn">Neste: installer Git →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 3 – Installer Git
+  ====================================================== -->
+  <div class="section-block" data-section="3" data-trigger="task">
+
+    <div class="click-task">
+      <div class="task-label">Steg 3 av 6 — Klikk-oppgave</div>
+      <h3>Sjekk om Git er installert — installer hvis ikke</h3>
+      <p style="margin-bottom:.85rem; font-size:.95rem; color:var(--gray-600)">
+        Git må være installert på maskinen din for at VS Code skal kunne kommunisere med GitHub.
+        Start med å sjekke om det allerede finnes.
+      </p>
+
+      <p style="font-size:.93rem; margin-bottom:.5rem"><strong>Velg operativsystem:</strong></p>
+      <div class="os-toggle" id="os-toggle-git">
+        <button class="os-btn active" onclick="setOs('git','win')">🪟 Windows</button>
+        <button class="os-btn" onclick="setOs('git','mac')">🍎 Mac</button>
+      </div>
+
+      <!-- Windows -->
+      <div class="os-panel visible" id="git-win">
+        <div class="instruction-steps">
+          <div class="instruction-step">
+            <div class="istep-num">1</div>
+            <div class="istep-body">
+              Åpne <strong>Terminal</strong> (søk etter «cmd» eller «PowerShell» i startmenyen).
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">2</div>
+            <div class="istep-body">Skriv inn denne kommandoen og trykk Enter:</div>
+          </div>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-label">PowerShell / cmd</div>
+          <button class="copy-btn" onclick="copyCmd(this,'git --version')">Kopier</button>
+          <code><span class="prompt">C:\&gt; </span>git --version</code>
+        </div>
+        <div class="instruction-steps">
+          <div class="instruction-step">
+            <div class="istep-num">3</div>
+            <div class="istep-body">
+              Ser du noe som <code>git version 2.x.x</code>? Da er Git allerede installert —
+              gå til steg 5.<br>
+              Ser du «ikke gjenkjent»? Da må du installere Git.
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">4</div>
+            <div class="istep-body">
+              Last ned Git fra <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a>.
+              Kjør installasjonsfilen og godta alle standardvalg.
+              Start terminalen på nytt etterpå og sjekk igjen med <code>git --version</code>.
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">5</div>
+            <div class="istep-body">
+              Sett navn og e-post — Git bruker dette for å identifisere hvem som gjør commits:
+            </div>
+          </div>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-label">PowerShell / cmd — kjør begge linjene</div>
+          <button class="copy-btn" onclick="copyCmd(this,'git config --global user.name \"Ditt Navn\"\ngit config --global user.email \"din@epost.no\"')">Kopier</button>
+          <code><span class="prompt">C:\&gt; </span>git config --global user.name <span class="str">"Ditt Navn"</span>
+<span class="prompt">C:\&gt; </span>git config --global user.email <span class="str">"din@epost.no"</span></code>
+        </div>
+      </div>
+
+      <!-- Mac -->
+      <div class="os-panel" id="git-mac">
+        <div class="instruction-steps">
+          <div class="instruction-step">
+            <div class="istep-num">1</div>
+            <div class="istep-body">
+              Åpne <strong>Terminal</strong> (søk etter «Terminal» i Spotlight med ⌘ Space).
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">2</div>
+            <div class="istep-body">Skriv inn denne kommandoen og trykk Enter:</div>
+          </div>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-label">Terminal (macOS)</div>
+          <button class="copy-btn" onclick="copyCmd(this,'git --version')">Kopier</button>
+          <code><span class="prompt">~ $ </span>git --version</code>
+        </div>
+        <div class="instruction-steps">
+          <div class="instruction-step">
+            <div class="istep-num">3</div>
+            <div class="istep-body">
+              Ser du <code>git version 2.x.x</code>? Da er Git installert — gå til steg 5.<br>
+              På Mac kan macOS tilby å installere Xcode Command Line Tools automatisk.
+              Klikk «Install» om den spør — det tar noen minutter.
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">4</div>
+            <div class="istep-body">
+              Alternativt: installer Git via <a href="https://git-scm.com/download/mac" target="_blank" rel="noopener">git-scm.com/download/mac</a>.
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">5</div>
+            <div class="istep-body">Sett navn og e-post:</div>
+          </div>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-label">Terminal — kjør begge linjene</div>
+          <button class="copy-btn" onclick="copyCmd(this,'git config --global user.name \"Ditt Navn\"\ngit config --global user.email \"din@epost.no\"')">Kopier</button>
+          <code><span class="prompt">~ $ </span>git config --global user.name <span class="str">"Ditt Navn"</span>
+<span class="prompt">~ $ </span>git config --global user.email <span class="str">"din@epost.no"</span></code>
+        </div>
+      </div>
+
+      <div class="info-box note" style="margin-top:.75rem">
+        <strong>Bruk samme e-post som på GitHub</strong>
+        Det anbefales å bruke samme e-postadresse som du registrerte på GitHub,
+        slik at dine commits kobles til kontoen din korrekt.
+      </div>
+
+      <button class="task-confirm-btn">Git er installert og konfigurert ✓</button>
+      <div class="task-done-msg">Bra! Git er klar på maskinen din.</div>
+    </div>
+
+    <button class="continue-btn">Neste: klon repositoryet →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 4 – Klon repositoryet
+  ====================================================== -->
+  <div class="section-block" data-section="4" data-trigger="task">
+
+    <div class="click-task">
+      <div class="task-label">Steg 4 av 6 — Klikk-oppgave</div>
+      <h3>Klon repositoryet ned til maskinen din</h3>
+      <p style="margin-bottom:.5rem; font-size:.95rem; color:var(--gray-600)">
+        Nå henter vi repositoryet fra GitHub og lager en lokal kopi på maskinen.
+        Du kan gjøre dette på to måter — velg den du foretrekker:
+      </p>
+
+      <div class="method-tabs">
+        <button class="method-tab active" onclick="setMethod('clone','vscode')">Metode A: direkte i VS Code</button>
+        <button class="method-tab" onclick="setMethod('clone','terminal')">Metode B: via terminal</button>
+      </div>
+
+      <!-- Metode A: VS Code -->
+      <div class="method-panel visible" id="clone-vscode">
+        <div class="info-box tip" style="margin-bottom:.75rem">
+          <strong>Anbefalt for nybegynnere</strong>
+          VS Code kan klone repositoryet for deg — uten at du trenger å skrive noen kommandoer.
+        </div>
+        <div class="instruction-steps">
+          <div class="instruction-step">
+            <div class="istep-num">1</div>
+            <div class="istep-body">
+              Gå til repositoryet ditt på GitHub. Klikk den grønne <strong>«&lt;&gt; Code»</strong>-knappen
+              og kopier HTTPS-lenken som vises (ser slik ut:
+              <code>https://github.com/DITT-NAVN/mitt-forste-repo.git</code>).
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">2</div>
+            <div class="istep-body">
+              Åpne VS Code. Trykk <kbd>Ctrl+Shift+P</kbd> (Windows) eller
+              <kbd>⌘+Shift+P</kbd> (Mac) for å åpne kommandopaletten.
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">3</div>
+            <div class="istep-body">
+              Skriv <strong>«Git: Clone»</strong> og velg det fra listen.
+              Lim inn HTTPS-lenken og trykk Enter.
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">4</div>
+            <div class="istep-body">
+              Velg en mappe på maskinen din der prosjektet skal lagres
+              (f.eks. <code>Dokumenter/github-prosjekter/</code>).
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">5</div>
+            <div class="istep-body">
+              VS Code spør: «Would you like to open the cloned repository?» — klikk <strong>Open</strong>.
+              Du skal nå se filene i venstre sidepanel.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metode B: terminal -->
+      <div class="method-panel" id="clone-terminal">
+        <div class="instruction-steps">
+          <div class="instruction-step">
+            <div class="istep-num">1</div>
+            <div class="istep-body">
+              Gå til repositoryet ditt på GitHub. Klikk den grønne <strong>«&lt;&gt; Code»</strong>-knappen
+              og kopier HTTPS-lenken.
+            </div>
+          </div>
+          <div class="instruction-step">
+            <div class="istep-num">2</div>
+            <div class="istep-body">
+              Åpne terminalen og naviger til mappen der du vil lagre prosjektet:
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:.88rem; margin:.3rem 0 .2rem"><strong>Velg OS:</strong></p>
+        <div class="os-toggle" id="os-toggle-clone">
+          <button class="os-btn active" onclick="setOs('clone','win')">🪟 Windows</button>
+          <button class="os-btn" onclick="setOs('clone','mac')">🍎 Mac</button>
+        </div>
+
+        <div class="os-panel visible" id="clone-win">
+          <div class="cmd-block">
+            <div class="cmd-label">PowerShell</div>
+            <button class="copy-btn" onclick="copyCmd(this,'cd C:\\Users\\DITT-NAVN\\Documents\ngit clone https://github.com/DITT-NAVN/mitt-forste-repo.git\ncd mitt-forste-repo\ncode .')">Kopier</button>
+            <code><span class="prompt">C:\&gt; </span>cd C:\Users\DITT-NAVN\Documents
+<span class="prompt">C:\&gt; </span>git clone https://github.com/DITT-NAVN/mitt-forste-repo.git
+<span class="prompt">C:\&gt; </span>cd mitt-forste-repo
+<span class="prompt">C:\&gt; </span>code .   <span class="comment"># åpner mappen i VS Code</span></code>
+          </div>
+        </div>
+
+        <div class="os-panel" id="clone-mac">
+          <div class="cmd-block">
+            <div class="cmd-label">Terminal (macOS)</div>
+            <button class="copy-btn" onclick="copyCmd(this,'cd ~/Documents\ngit clone https://github.com/DITT-NAVN/mitt-forste-repo.git\ncd mitt-forste-repo\ncode .')">Kopier</button>
+            <code><span class="prompt">~ $ </span>cd ~/Documents
+<span class="prompt">~ $ </span>git clone https://github.com/DITT-NAVN/mitt-forste-repo.git
+<span class="prompt">~ $ </span>cd mitt-forste-repo
+<span class="prompt">~ $ </span>code .   <span class="comment"># åpner mappen i VS Code</span></code>
+          </div>
+        </div>
+
+        <div class="info-box note" style="margin-top:.5rem">
+          <strong>Erstatt DITT-NAVN</strong> med ditt GitHub-brukernavn i lenken ovenfor.
+          Du finner den eksakte lenken under den grønne «Code»-knappen i repositoryet.
+        </div>
+      </div>
+
+      <button class="task-confirm-btn" style="margin-top:1rem">Repositoryet er klonet og åpnet i VS Code ✓</button>
+      <div class="task-done-msg">Flott! Prosjektet lever nå på GitHub <em>og</em> på maskinen din — de er koblet sammen.</div>
+    </div>
+
+    <button class="continue-btn">Neste: utforsk Source Control →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 5 – Utforsk VS Code Source Control
+  ====================================================== -->
+  <div class="section-block" data-section="5" data-trigger="task">
+
+    <div class="click-task">
+      <div class="task-label">Steg 5 av 6 — Klikk-oppgave</div>
+      <h3>Lær deg Source Control-panelet i VS Code</h3>
+      <p style="margin-bottom:.85rem; font-size:.95rem; color:var(--gray-600)">
+        VS Code har et innebygd panel for Git — du trenger ikke terminalen for vanlige operasjoner.
+        La oss utforske det.
+      </p>
+
+      <div class="instruction-steps">
+        <div class="instruction-step">
+          <div class="istep-num">1</div>
+          <div class="istep-body">
+            Klikk på <strong>Source Control-ikonet</strong> i venstremenyen (ser ut som en forgreining med tre prikker —
+            eller trykk <kbd>Ctrl+Shift+G</kbd> / <kbd>⌃+Shift+G</kbd>).
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">2</div>
+          <div class="istep-body">
+            Du ser nå Source Control-panelet. Siden du ikke har endret noe ennå, er det tomt.
+            Det er slik det ser ut etter at vi gjør en endring:
+          </div>
+        </div>
+      </div>
+
+      <!-- VS Code-mock -->
+      <div class="vscode-mock">
+        <div class="vscode-titlebar">
+          <span>●</span> mitt-forste-repo — Visual Studio Code
+        </div>
+        <div class="vscode-body">
+          <div class="vscode-sidebar">
+            <div class="vscode-sidebar-title">Utforsker</div>
+            <div class="vscode-file"><span class="file-icon">📄</span> README.md</div>
+          </div>
+          <div class="vscode-editor">
+            <span class="ln">1</span><span class="h1c"># mitt-forste-repo</span><br>
+            <span class="ln">2</span><br>
+            <span class="ln">3</span>Mitt første repository — laget i TISIP-kurset<br>
+            <span class="ln">4</span><br>
+            <span class="ln">5</span><span style="color:#3fb950">+ Dette er en ny linje jeg la til!</span>
+          </div>
+          <div class="vscode-scm">
+            <div class="vscode-scm-title">Source Control</div>
+            <div class="vscode-scm-input">Legg til commit-melding...</div>
+            <div class="vscode-scm-btn">✔ Commit</div>
+            <div style="font-size:.72rem; color:#8b949e; padding: .2rem .4rem .4rem; text-transform:uppercase; letter-spacing:.06em">Endringer</div>
+            <div class="vscode-change">
+              <span class="ch-badge ch-m">M</span> README.md
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="instruction-steps">
+        <div class="instruction-step">
+          <div class="istep-num">3</div>
+          <div class="istep-body">
+            <strong>M</strong> = Modified (endret fil). <strong>U</strong> = Untracked (ny fil Git ikke kjenner ennå).
+            Legg merke til at VS Code viser nøyaktig hva som er endret.
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">4</div>
+          <div class="istep-body">
+            Finn statuslinjen nederst i VS Code. Der ser du hvilken <strong>branch</strong> du er på
+            (sannsynligvis <code>main</code>) og om du har commits som ikke er pushet ennå.
+          </div>
+        </div>
+      </div>
+
+      <button class="task-confirm-btn">Jeg har funnet Source Control-panelet i VS Code ✓</button>
+      <div class="task-done-msg">Bra! Nå vet du hvor du skal se når du jobber med Git i VS Code.</div>
+    </div>
+
+    <button class="continue-btn">Neste: gjør en endring og push →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 6 – Gjør en endring og push
+  ====================================================== -->
+  <div class="section-block" data-section="6" data-trigger="task">
+
+    <div class="click-task">
+      <div class="task-label">Steg 6 av 6 — Klikk-oppgave</div>
+      <h3>Gjør din første endring, commit og push</h3>
+      <p style="margin-bottom:.85rem; font-size:.95rem; color:var(--gray-600)">
+        Nå er det din tur! Gjør en liten endring i README-filen og send den til GitHub.
+      </p>
+
+      <div class="instruction-steps">
+        <div class="instruction-step">
+          <div class="istep-num">1</div>
+          <div class="istep-body">
+            Åpne filen <strong>README.md</strong> i VS Code (klikk på den i filutforskeren til venstre).
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">2</div>
+          <div class="istep-body">
+            Legg til en ny linje med litt tekst — hva som helst. F.eks.:
+          </div>
+        </div>
+      </div>
+
+      <div class="cmd-block">
+        <div class="cmd-label">README.md — legg til en linje som denne</div>
+        <code><span class="comment">## Om dette prosjektet</span>
+
+Dette repositoryet ble laget som en del av GitHub-kurset
+ved TISIP Fagskole. Dato: 2025.</code>
+      </div>
+
+      <div class="instruction-steps">
+        <div class="instruction-step">
+          <div class="istep-num">3</div>
+          <div class="istep-body">
+            Lagre filen (<kbd>Ctrl+S</kbd> / <kbd>⌘+S</kbd>).
+            Du skal se at Source Control-ikonet i venstremenyen nå viser <strong>«1»</strong>
+            — det er én endret fil.
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">4</div>
+          <div class="istep-body">
+            Åpne Source Control-panelet (<kbd>Ctrl+Shift+G</kbd>).
+            Klikk på <strong>«+»</strong> ved siden av <code>README.md</code> for å
+            <em>stage</em> filen (klargjøre den for commit).
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">5</div>
+          <div class="istep-body">
+            Skriv en kort <strong>commit-melding</strong> i tekstboksen øverst, f.eks.:
+            <br><code>Legger til beskrivelse i README</code>
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">6</div>
+          <div class="istep-body">
+            Klikk <strong>«Commit»</strong>-knappen (haken ✔). Endringen er nå lagret lokalt.
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">7</div>
+          <div class="istep-body">
+            Klikk <strong>«Sync Changes»</strong> (eller «Push»-knappen) for å sende commiten til GitHub.
+            VS Code kan be deg logge inn på GitHub — følg instruksjonene.
+          </div>
+        </div>
+        <div class="instruction-step">
+          <div class="istep-num">8</div>
+          <div class="istep-body">
+            Gå til <code>github.com/DITT-NAVN/mitt-forste-repo</code> og oppdater siden.
+            Du skal se din nye tekst i README-filen — <strong>live på GitHub!</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box good" style="margin-top:.75rem">
+        <strong>Hva skjedde egentlig?</strong>
+        Du redigerte en fil lokalt → <em>stagede</em> endringen (fortalte Git hva som skal med) →
+        <em>committet</em> (tok et øyeblikksbilde med en beskrivelse) →
+        <em>pushet</em> (sendte det til GitHub). Dette er den grunnleggende syklusen du bruker hele tiden.
+      </div>
+
+      <button class="task-confirm-btn">Endringen er committet og pushet til GitHub ✓</button>
+      <div class="task-done-msg">
+        Fantastisk! Du har gjennomført hele syklusen: endre → stage → commit → push.
+        Det er kjernen i all Git-bruk.
+      </div>
+    </div>
+
+    <button class="continue-btn">Neste: quiz →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 7 – Quiz
+  ====================================================== -->
+  <div class="section-block" data-section="7" data-trigger="quiz">
+
+    <!-- Spørsmål 1 -->
+    <div class="quiz-block" id="q1">
+      <div class="quiz-label">Quiz — Spørsmål 1 av 3</div>
+      <h3>Hva betyr det å <em>klone</em> et repository?</h3>
+      <div class="quiz-options">
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="En <strong>fork</strong> lager en kopi av et andres repository inn på din <em>GitHub-konto</em>. Kloning laster ned en kopi til din <em>maskin</em> — det er ikke det samme.">
+          <span class="opt-letter">A</span>
+          Å lage en kopi av repositoryet på din GitHub-konto
+        </button>
+        <button class="quiz-option"
+          data-correct="true"
+          data-feedback="Riktig! <strong>Kloning</strong> laster ned en hel kopi av repositoryet — inkludert all historikk — til maskinen din, slik at du kan jobbe lokalt.">
+          <span class="opt-letter">B</span>
+          Å laste ned en hel kopi av repositoryet til maskinen din
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Det å slette og gjenopprette er ikke det kloning gjør. Kloning oppretter en ny lokal kopi uten å påvirke originalen på GitHub.">
+          <span class="opt-letter">C</span>
+          Å slette repositoryet og opprette et nytt med samme navn
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="En <strong>branch</strong> er en parallell versjon inni et prosjekt. Kloning handler om å hente ned hele repositoryet, ikke om branches.">
+          <span class="opt-letter">D</span>
+          Å lage en ny branch i repositoryet
+        </button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Spørsmål 2 -->
+    <div class="quiz-block" id="q2" style="display:none">
+      <div class="quiz-label">Quiz — Spørsmål 2 av 3</div>
+      <h3>Du har gjort en endring i en fil og lagret den. Hva er riktig rekkefølge for å få endringen opp på GitHub?</h3>
+      <div class="quiz-options">
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Push kommer alltid <em>etter</em> commit. Og staging (klargjøring) må skje <em>før</em> commit. Rekkefølgen stage → commit → push er viktig.">
+          <span class="opt-letter">A</span>
+          Push → commit → stage
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Du kan ikke pushe direkte uten å ha gjort en commit først. Git vet ikke hva den skal sende til GitHub uten et commit-«øyeblikksbilde».">
+          <span class="opt-letter">B</span>
+          Lagre filen → push
+        </button>
+        <button class="quiz-option"
+          data-correct="true"
+          data-feedback="Perfekt! <strong>Stage</strong> (klargjør hvilke filer som skal med) → <strong>commit</strong> (ta øyeblikksbilde med en beskrivelse) → <strong>push</strong> (send til GitHub). Dette er Git-arbeidsflyten.">
+          <span class="opt-letter">C</span>
+          Stage → commit → push
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Pull er for å <em>hente</em> endringer fra GitHub — ikke for å sende dem. Og rekkefølgen stemmer ikke. Riktig er: stage → commit → push.">
+          <span class="opt-letter">D</span>
+          Commit → pull → stage
+        </button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Spørsmål 3 -->
+    <div class="quiz-block" id="q3" style="display:none">
+      <div class="quiz-label">Quiz — Spørsmål 3 av 3</div>
+      <h3>Hva er <strong>«M»</strong> og <strong>«U»</strong>-merkene i VS Code sitt Source Control-panel?</h3>
+      <div class="quiz-options">
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="M og U handler om filstatus i Git — ikke om feiltyper. De er grønne/blå, ikke røde, fordi de bare viser informasjon.">
+          <span class="opt-letter">A</span>
+          M = Major feil, U = Ukjent feil i filen
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Nesten, men omvendt. <strong>M</strong> = Modified (endret), <strong>U</strong> = Untracked (ny fil Git ikke kjenner). Ikke «Merged» og «Uploaded».">
+          <span class="opt-letter">B</span>
+          M = Merged (slått sammen), U = Uploaded (lastet opp)
+        </button>
+        <button class="quiz-option"
+          data-correct="true"
+          data-feedback="Riktig! <strong>M (Modified)</strong> betyr at Git kjenner filen og ser at den er endret siden siste commit. <strong>U (Untracked)</strong> betyr at det er en ny fil Git ikke har registrert ennå.">
+          <span class="opt-letter">C</span>
+          M = Modified (endret fil), U = Untracked (ny fil Git ikke kjenner)
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="M og U refererer til filstatus, ikke til hvem som eier filen. Git sporer endringer, ikke eierskap på denne måten.">
+          <span class="opt-letter">D</span>
+          M = Min fil, U = Uferdig fil
+        </button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <button class="continue-btn" id="quiz-continue">Neste: oppsummering →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 8 – Oppsummering
+  ====================================================== -->
+  <div class="section-block" data-section="8" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">🎉</span> Del 3 fullført — du er i gang!</h2>
+      <p>Du har nå gjort noe de fleste aldri har prøvd: du har gjennomført hele Git-syklusen fra start til slutt. Her er hva du har gjort:</p>
+      <ul>
+        <li>Opprettet en GitHub-konto og ditt første <strong>repository</strong></li>
+        <li>Installert og konfigurert <strong>Git</strong> på maskinen din</li>
+        <li><strong>Klonet</strong> repositoryet ned til maskinen — GitHub og maskinen er nå synkronisert</li>
+        <li>Funnet og forstått <strong>Source Control-panelet</strong> i VS Code</li>
+        <li>Gjort en endring, <strong>committet</strong> den med en beskrivelse og <strong>pushet</strong> den til GitHub</li>
+      </ul>
+
+      <div class="analogy">
+        Tenk deg at du nå har skrevet det første avsnittet i en bok som aldri går tapt.
+        GitHub husker alt — hva som ble skrevet, av hvem, og når.
+      </div>
+
+      <div class="info-box good">
+        <strong>Klar for Del 4!</strong>
+        I siste del lærer du om <em>branches</em> og den arbeidsflytyen som brukes i
+        alle seriøse prosjekter: lage en branch, gjøre endringer, og merge den inn igjen.
+      </div>
+    </div>
+
+    <button class="continue-btn visible" id="finish-btn">Fullfør Del 3 og gå videre →</button>
+  </div>
+
+  <!-- ===== NAVIGASJON ===== -->
   <div class="part-nav">
     <a href="del2.html" class="nav-btn prev">← Del 2: GitHub i næringslivet</a>
-    <a href="del4.html" class="nav-btn next" id="next-btn">Del 4: Branches →</a>
+    <a href="del4.html" class="nav-btn next" id="next-btn">Del 4: Branches og arbeidsflyt →</a>
   </div>
+
 </main>
 
 <script src="js/progress.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/reveal.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  if (isPartDone(3)) document.getElementById('next-btn').classList.add('unlocked');
+  initReveal(3);
+
+  // ---- Quiz-kjeding ----
+  const q1 = document.getElementById('q1');
+  const q2 = document.getElementById('q2');
+  const q3 = document.getElementById('q3');
+  const quizSection  = document.querySelector('[data-section="7"]');
+  const quizContinue = document.getElementById('quiz-continue');
+
+  q1.addEventListener('quiz:answered', () => {
+    setTimeout(() => {
+      q2.style.display = 'block';
+      q2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 800);
+  });
+
+  q2.addEventListener('quiz:answered', () => {
+    setTimeout(() => {
+      q3.style.display = 'block';
+      q3.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 800);
+  });
+
+  q3.addEventListener('quiz:answered', () => {
+    setTimeout(() => {
+      quizContinue.classList.add('visible');
+      quizSection.dispatchEvent(new CustomEvent('quiz:answered', { detail: { correct: true }, bubbles: true }));
+    }, 800);
+  });
+
+  // ---- Avslutt-knapp ----
+  document.getElementById('finish-btn').addEventListener('click', () => {
+    markPartDone(3);
+    document.getElementById('next-btn').classList.add('unlocked');
+  });
+
+  if (isPartDone(3)) {
+    document.getElementById('next-btn').classList.add('unlocked');
+  }
 });
+
+// ---- OS-veksler ----
+function setOs(group, os) {
+  const toggle = document.getElementById('os-toggle-' + group);
+  toggle.querySelectorAll('.os-btn').forEach(b => b.classList.remove('active'));
+  toggle.querySelector('[onclick*="' + os + '"]').classList.add('active');
+
+  document.querySelectorAll('[id^="' + group + '-"]').forEach(p => {
+    p.classList.remove('visible');
+    if (p.id === group + '-' + os) p.classList.add('visible');
+  });
+}
+
+// ---- Metode-veksler (klon) ----
+function setMethod(group, method) {
+  const tabs = document.querySelectorAll('.method-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+
+  document.querySelectorAll('[id^="' + group + '-"]').forEach(p => {
+    p.classList.remove('visible');
+    if (p.id === group + '-' + method) p.classList.add('visible');
+  });
+}
+
+// ---- Kopier-knapp ----
+function copyCmd(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Kopiert!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Kopier'; btn.classList.remove('copied'); }, 2000);
+  });
+}
 </script>
 </body>
 </html>
