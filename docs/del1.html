@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Del 1 – Hva er GitHub? | Lær GitHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="topbar-logo">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+               0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+               -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+               .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
+               -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27
+               .68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+               .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48
+               0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    Lær GitHub
+  </a>
+  <span class="topbar-title">TISIP Fagskole</span>
+  <div class="overall-progress-bar">
+    <div class="bar-track"><div class="bar-fill" id="overall-fill" style="width:0%"></div></div>
+    <span id="overall-label">0%</span>
+  </div>
+</header>
+
+<main class="page-wrapper">
+
+  <div class="part-header">
+    <div class="part-badge">Del 1 av 4</div>
+    <h1>Hva er GitHub?</h1>
+    <p class="lead">Vi starter helt fra bunnen. Ingen forkunnskaper nødvendig — bare les, svar og klikk deg gjennom.</p>
+  </div>
+
+  <!-- Progress dots (one per section) -->
+  <div class="steps-nav" id="steps-nav">
+    <div class="step-dot active" title="Introduksjon"></div>
+    <div class="step-dot" title="Hva er versjonskontroll?"></div>
+    <div class="step-dot" title="Git vs GitHub"></div>
+    <div class="step-dot" title="Nøkkelbegreper"></div>
+    <div class="step-dot" title="Quiz: begreper"></div>
+    <div class="step-dot" title="Utforsk GitHub.com"></div>
+    <div class="step-dot" title="Avslutning"></div>
+  </div>
+
+  <!-- ======================================================
+       SECTION 0 – Introduksjon (alltid synlig)
+  ====================================================== -->
+  <div class="section-block visible" data-section="0" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">👋</span> Hei, og velkommen!</h2>
+      <p>
+        Har du hørt om <strong>GitHub</strong>, men er litt usikker på hva det egentlig er?
+        Det er helt normalt — GitHub er et verktøy som ofte presenteres med mye fagsjargon.
+        Etter denne delen vil du forstå hva det er, og <em>hvorfor</em> det er nyttig.
+      </p>
+      <p>
+        Vi bruker hverdagslige eksempler, og vi tar det steg for steg.
+        Du trenger ikke installere noe for å starte — bare en nettleser holder.
+      </p>
+      <div class="info-box tip">
+        <strong>Slik fungerer opplegget</strong>
+        Les gjennom hvert avsnitt, svar på spørsmål, og klikk «Fortsett» for å gå videre.
+        Du kan ikke hoppe over noe — men du kan alltid lese om igjen.
+      </div>
+    </div>
+
+    <button class="continue-btn visible" onclick="void(0)">Kom i gang →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 1 – Hva er versjonskontroll?
+  ====================================================== -->
+  <div class="section-block" data-section="1" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">📂</span> Hva er versjonskontroll?</h2>
+      <p>
+        Tenk på sist gang du jobbet med en skoletekst. Kanskje lagret du den som
+        <code>Oppgave_v1.docx</code>, <code>Oppgave_v2.docx</code>, <code>Oppgave_FINAL.docx</code>…
+        og <code>Oppgave_FINAL_faktisk_final.docx</code>? 😅
+      </p>
+      <p>
+        Det er en slags versjonskontroll — men den er rotete og feilutsatt.
+        <strong>Versjonskontroll</strong> er en smartere måte å holde styr på endringer i filer over tid.
+        I stedet for å lage kopier med nye navn, registrerer du <em>hva som er endret, av hvem, og når</em>.
+      </p>
+
+      <div class="analogy">
+        Tenk på versjonskontroll som en tidsmaskin for filer. Til enhver tid kan du
+        se tilbake til en hvilken som helst versjon, se hva som ble endret, og gå tilbake
+        om noe gikk galt.
+      </div>
+
+      <p><strong>Versjonskontroll er spesielt nyttig når:</strong></p>
+      <ul>
+        <li>Flere personer jobber på de samme filene</li>
+        <li>Du vil prøve ut noe nytt uten å ødelegge det som allerede fungerer</li>
+        <li>Du trenger å finne ut hva som var annerledes for en uke siden</li>
+        <li>En feil dukker opp, og du vil rulle tilbake til en versjon som fungerte</li>
+      </ul>
+
+      <div class="info-box note">
+        <strong>Gjelder ikke bare kode!</strong>
+        Selv om versjonskontroll er mest brukt av utviklere, kan det brukes på alle typer tekstfiler —
+        dokumenter, konfigurasjonsfiler, nettsider, til og med oppskrifter.
+      </div>
+    </div>
+
+    <button class="continue-btn visible">Neste: Git vs GitHub →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 2 – Git vs GitHub
+  ====================================================== -->
+  <div class="section-block" data-section="2" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">⚖️</span> Git og GitHub — hva er forskjellen?</h2>
+      <p>
+        Dette er kanskje det mest forvirrede punktet for nybegynnere:
+        <strong>Git</strong> og <strong>GitHub</strong> er <em>ikke</em> det samme.
+      </p>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Git</th>
+            <th>GitHub</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Et <strong>program</strong> du installerer på datamaskinen din</td>
+            <td>En <strong>nettjeneste</strong> (nettside) i skyen</td>
+          </tr>
+          <tr>
+            <td>Holder styr på versjonene av filene dine <em>lokalt</em></td>
+            <td>Lagrer koden din <em>online</em> så andre kan se og samarbeide</td>
+          </tr>
+          <tr>
+            <td>Fungerer uten internett</td>
+            <td>Krever internett</td>
+          </tr>
+          <tr>
+            <td>Laget av Linus Torvalds i 2005</td>
+            <td>Startet i 2008, kjøpt av Microsoft i 2018</td>
+          </tr>
+          <tr>
+            <td>Gratis og åpen kildekode</td>
+            <td>Gratis for de fleste brukstilfeller</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="analogy">
+        <strong>Git</strong> er som Microsoft Word — et program du kjører på datamaskinen.
+        <strong>GitHub</strong> er som OneDrive eller Google Docs — et sted i skyen der du lagrer
+        og deler filene dine.
+        Du bruker dem gjerne <em>sammen</em>, men det ene er ikke det andre.
+      </div>
+
+      <p>
+        I praksis: du bruker <strong>Git</strong> til å spore endringer på din maskin,
+        og <strong>GitHub</strong> til å dele de endringene med andre — eller bare ha en
+        sikkerhetskopi i skyen.
+      </p>
+    </div>
+
+    <button class="continue-btn visible">Neste: nøkkelbegreper →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 3 – Nøkkelbegreper (klikkbare kort)
+  ====================================================== -->
+  <div class="section-block" data-section="3" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">📖</span> Nøkkelbegreper du vil møte</h2>
+      <p>
+        GitHub har sitt eget ordforråd. Det kan virke overveldende, men det er faktisk
+        bare sju begreper du trenger å kjenne til nå. <strong>Klikk på hvert kort</strong>
+        for å lese forklaringen.
+      </p>
+
+      <div class="term-grid" id="term-grid">
+
+        <div class="term-card" onclick="toggleTerm(this)">
+          <div class="term-name">Repository (repo)</div>
+          <div class="term-short">Prosjektmappen din på GitHub</div>
+          <div class="term-expand">
+            Et <strong>repository</strong> (forkortet «repo») er mappen der all koden og filhistorikken
+            til et prosjekt bor. Det kan være offentlig (alle kan se) eller privat (bare du og de du inviterer).
+            Tenk på det som en smartere prosjektmappe.
+          </div>
+        </div>
+
+        <div class="term-card" onclick="toggleTerm(this)">
+          <div class="term-name">Commit</div>
+          <div class="term-short">Et lagret «øyeblikksbilde»</div>
+          <div class="term-expand">
+            Når du gjør en <strong>commit</strong>, tar du et øyeblikksbilde av filene dine og
+            legger til en kort beskrivelse av hva du endret. Det er som å lagre et dokument,
+            men med en logg over <em>hva</em> som ble lagret og <em>hvorfor</em>.
+          </div>
+        </div>
+
+        <div class="term-card" onclick="toggleTerm(this)">
+          <div class="term-name">Push</div>
+          <div class="term-short">Send endringer til GitHub</div>
+          <div class="term-expand">
+            <strong>Push</strong> betyr å sende dine lokale commits opp til GitHub-serveren.
+            Som å laste opp en fil til OneDrive — men strukturert og sporbar.
+          </div>
+        </div>
+
+        <div class="term-card" onclick="toggleTerm(this)">
+          <div class="term-name">Pull</div>
+          <div class="term-short">Hent endringer fra GitHub</div>
+          <div class="term-expand">
+            <strong>Pull</strong> er det motsatte av push: du henter ned de nyeste endringene
+            fra GitHub til din egen maskin. Nyttig når en kollega har oppdatert prosjektet.
+          </div>
+        </div>
+
+        <div class="term-card" onclick="toggleTerm(this)">
+          <div class="term-name">Branch</div>
+          <div class="term-short">En parallell kopi du kan eksperimentere i</div>
+          <div class="term-expand">
+            En <strong>branch</strong> er som en parallell versjon av prosjektet.
+            Du kan prøve ut nye ting på en branch uten å røre hoveddelen.
+            Når alt fungerer, kan du slå dem sammen igjen. Vi går grundigere inn på dette i Del 4.
+          </div>
+        </div>
+
+        <div class="term-card" onclick="toggleTerm(this)">
+          <div class="term-name">Clone</div>
+          <div class="term-short">Last ned en kopi av et repo</div>
+          <div class="term-expand">
+            Å <strong>klone</strong> et repository betyr å laste ned en hel kopi av det
+            til maskinen din — inkludert all historikk. Du kan da jobbe lokalt og
+            pushe endringene tilbake.
+          </div>
+        </div>
+
+        <div class="term-card" onclick="toggleTerm(this)">
+          <div class="term-name">Fork</div>
+          <div class="term-short">Lag din egen kopi av noens repo</div>
+          <div class="term-expand">
+            En <strong>fork</strong> er en kopi av et andres repository inn på din GitHub-konto.
+            Vanlig i åpen kildekode: du forker prosjektet, gjør endringer, og kan foreslå
+            at dine endringer tas inn i originalen via en «pull request».
+          </div>
+        </div>
+
+      </div>
+
+      <div class="info-box good" id="terms-done-msg" style="display:none">
+        <strong>Bra! Du har åpnet alle kortene.</strong>
+        Du trenger ikke huske alt nå — du vil møte disse begrepene igjen gjennom opplegget.
+      </div>
+    </div>
+
+    <button class="continue-btn" id="terms-continue">Quiz: test deg selv →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 4 – Quiz (tre spørsmål, ett av gangen)
+  ====================================================== -->
+  <div class="section-block" data-section="4" data-trigger="quiz">
+
+    <!-- Spørsmål 1 -->
+    <div class="quiz-block" id="q1">
+      <div class="quiz-label">Quiz — Spørsmål 1 av 3</div>
+      <h3>Hva er den viktigste forskjellen mellom Git og GitHub?</h3>
+      <div class="quiz-options">
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Git og GitHub er laget av forskjellige selskaper, men det er ikke den <em>viktigste</em> funksjonelle forskjellen. Prøv igjen — se på tabellen ovenfor.">
+          <span class="opt-letter">A</span>
+          Git er laget av Microsoft, GitHub er laget av Linux
+        </button>
+        <button class="quiz-option"
+          data-correct="true"
+          data-feedback="Nettopp! Git er et <strong>program du installerer</strong> på din maskin og kjører lokalt. GitHub er en <strong>nettjeneste i skyen</strong> der du lagrer og deler prosjektene dine. Du bruker dem gjerne sammen, men de er forskjellige ting.">
+          <span class="opt-letter">B</span>
+          Git er et program på maskinen din, GitHub er en nettjeneste i skyen
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Nei — GitHub er ikke en erstatning for Git, og GitHub er ikke nødvendig for å bruke Git. Du kan bruke Git alene uten GitHub. Men GitHub <em>bruker</em> Git bak kulissene.">
+          <span class="opt-letter">C</span>
+          GitHub er en nyere og bedre versjon av Git
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Nei — begge er gratis for de fleste brukstilfeller. Det er ikke dette som skiller dem.">
+          <span class="opt-letter">D</span>
+          Git er gratis, GitHub koster penger
+        </button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Spørsmål 2 (vises etter at spørsmål 1 er besvart) -->
+    <div class="quiz-block" id="q2" style="display:none">
+      <div class="quiz-label">Quiz — Spørsmål 2 av 3</div>
+      <h3>Du har jobbet på et prosjekt og vil sende de nyeste endringene dine opp til GitHub. Hva gjør du?</h3>
+      <div class="quiz-options">
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="<strong>Pull</strong> er faktisk det <em>motsatte</em> — du bruker pull for å <em>hente</em> endringer fra GitHub ned til din maskin.">
+          <span class="opt-letter">A</span>
+          Pull
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="<strong>Fork</strong> brukes når du vil lage din egen kopi av et <em>andres</em> repository — ikke for å sende dine egne endringer.">
+          <span class="opt-letter">B</span>
+          Fork
+        </button>
+        <button class="quiz-option"
+          data-correct="true"
+          data-feedback="Riktig! Du bruker <strong>push</strong> for å sende dine lokale commits opp til GitHub. Retningen er: fra din maskin → opp til skyen.">
+          <span class="opt-letter">C</span>
+          Push
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="<strong>Clone</strong> brukes for å laste ned en hel kopi av et repository til maskinen din — ikke for å sende endringer.">
+          <span class="opt-letter">D</span>
+          Clone
+        </button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Spørsmål 3 (vises etter spørsmål 2) -->
+    <div class="quiz-block" id="q3" style="display:none">
+      <div class="quiz-label">Quiz — Spørsmål 3 av 3</div>
+      <h3>Hva er et <em>repository</em> på GitHub?</h3>
+      <div class="quiz-options">
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="En <strong>commit</strong> er et øyeblikksbilde, ikke selve mappen. Et repository <em>inneholder</em> mange commits.">
+          <span class="opt-letter">A</span>
+          Et øyeblikksbilde av filene dine på ett tidspunkt
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="En <strong>branch</strong> er en parallell versjon inni et repository — men det er ikke det same som selve repositoryet.">
+          <span class="opt-letter">B</span>
+          En parallell versjon av et prosjekt
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Ikke helt — et repository er ikke bare «GitHub-kontoen din». En konto kan inneholde mange repositories (ett per prosjekt).">
+          <span class="opt-letter">C</span>
+          Din GitHub-konto
+        </button>
+        <button class="quiz-option"
+          data-correct="true"
+          data-feedback="Akkurat! Et <strong>repository</strong> er mappen der alle filene og hele historikken til ett prosjekt bor — inkludert alle commits, branches og samarbeidsinformasjon.">
+          <span class="opt-letter">D</span>
+          Mappen der alle filene og historikken til ett prosjekt bor
+        </button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <button class="continue-btn" id="quiz-continue">Neste: utforsk GitHub →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 5 – Klikk-oppgave: utforsk GitHub.com
+  ====================================================== -->
+  <div class="section-block" data-section="5" data-trigger="task">
+
+    <div class="click-task">
+      <div class="task-label">Klikk-oppgave</div>
+      <h3>Utforsk GitHub.com på egenhånd</h3>
+      <p style="margin-bottom:.75rem; font-size:.95rem; color:var(--gray-600)">
+        Nå skal du besøke GitHub og se et ekte repository. Åpne GitHub i en ny fane mens du leser.
+      </p>
+      <ol>
+        <li>
+          Gå til <a href="https://github.com/torvalds/linux" target="_blank" rel="noopener">
+            github.com/torvalds/linux
+          </a> — det offisielle Linux-repositoryet (laget av skaperen av Git).
+        </li>
+        <li>
+          Finn antall <strong>commits</strong> (øverst i fillisten — ser ut som «1,234,567 commits»).
+          Hvor mange commits finnes det?
+        </li>
+        <li>
+          Finn antall <strong>branches</strong> (samme område — klikk gjerne på det for å se lista).
+        </li>
+        <li>
+          Scroll ned og se på <strong>README</strong>-filen som vises nederst på siden.
+          Det er vanlig å ha en README for å forklare hva prosjektet er.
+        </li>
+        <li>
+          Klikk på en tilfeldig fil i fillisten og se på innholdet.
+          Det kan godt hende det er kode du ikke forstår — det er helt OK!
+        </li>
+      </ol>
+      <button class="task-confirm-btn">Jeg har utforsket GitHub ✓</button>
+      <div class="task-done-msg show" style="display:none">
+        Utmerket! Du har nå sett et ekte repository med millioner av commits og tusenvis av bidragsytere.
+      </div>
+    </div>
+
+    <button class="continue-btn">Neste: oppsummering →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 6 – Oppsummering og avslutning
+  ====================================================== -->
+  <div class="section-block" data-section="6" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">🎉</span> Del 1 fullført!</h2>
+      <p>Her er det du har lært i denne delen:</p>
+      <ul>
+        <li><strong>Versjonskontroll</strong> lar deg spore endringer i filer over tid — som en tidsmaskin for prosjektene dine.</li>
+        <li><strong>Git</strong> er programmet du installerer lokalt. <strong>GitHub</strong> er nettjenesten i skyen. De er ulike ting, men brukes gjerne sammen.</li>
+        <li>De viktigste begrepene: <em>repository, commit, push, pull, branch, clone, fork</em>.</li>
+        <li>Du har sett et ekte repository på GitHub med millioner av bidrag.</li>
+      </ul>
+
+      <div class="info-box good">
+        <strong>Du er klar for Del 2!</strong>
+        I neste del ser vi på hvordan bedrifter bruker GitHub i hverdagen — ikke bare utviklere, men hele organisasjoner.
+      </div>
+    </div>
+
+    <button class="continue-btn visible" id="finish-btn">Fullfør Del 1 og gå videre →</button>
+  </div>
+
+  <!-- ===== NAVIGASJON ===== -->
+  <div class="part-nav">
+    <a href="index.html" class="nav-btn prev">← Tilbake til oversikten</a>
+    <a href="del2.html" class="nav-btn next" id="next-btn">Del 2: GitHub i næringslivet →</a>
+  </div>
+
+</main>
+
+<script src="js/progress.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/reveal.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Initialize progressive reveal for part 1
+  initReveal(1);
+
+  // ---- Term cards: track when all are opened ----
+  const termCards = document.querySelectorAll('.term-card');
+  const termsContinue = document.getElementById('terms-continue');
+  const termsDoneMsg = document.getElementById('terms-done-msg');
+  const openedTerms = new Set();
+
+  termCards.forEach(card => {
+    card.addEventListener('click', () => {
+      openedTerms.add(card.querySelector('.term-name').textContent);
+      if (openedTerms.size >= termCards.length) {
+        termsDoneMsg.style.display = 'block';
+        termsContinue.classList.add('visible');
+      }
+    });
+  });
+
+  // Also show continue after a few seconds if user reads without clicking all
+  setTimeout(() => {
+    if (document.querySelector('[data-section="3"].visible')) {
+      termsContinue.classList.add('visible');
+    }
+  }, 15000);
+
+  // ---- Quiz chaining: show q2 after q1, q3 after q2 ----
+  const q1 = document.getElementById('q1');
+  const q2 = document.getElementById('q2');
+  const q3 = document.getElementById('q3');
+  const quizSection = document.querySelector('[data-section="4"]');
+  const quizContinue = document.getElementById('quiz-continue');
+
+  let quizPassed = 0;
+
+  q1.addEventListener('quiz:answered', (e) => {
+    setTimeout(() => {
+      q2.style.display = 'block';
+      q2.style.animation = 'fadeIn .4s ease';
+      q2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 800);
+  });
+
+  q2.addEventListener('quiz:answered', (e) => {
+    setTimeout(() => {
+      q3.style.display = 'block';
+      q3.style.animation = 'fadeIn .4s ease';
+      q3.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 800);
+  });
+
+  q3.addEventListener('quiz:answered', (e) => {
+    setTimeout(() => {
+      quizContinue.classList.add('visible');
+      quizSection.dispatchEvent(new CustomEvent('quiz:answered', { detail: { correct: true }, bubbles: true }));
+    }, 800);
+  });
+
+  // ---- Finish button: mark part 1 done, unlock part 2 ----
+  document.getElementById('finish-btn').addEventListener('click', () => {
+    markPartDone(1);
+    document.getElementById('next-btn').classList.add('unlocked');
+  });
+
+  // If already done, unlock immediately
+  if (isPartDone(1)) {
+    document.getElementById('next-btn').classList.add('unlocked');
+  }
+});
+
+function toggleTerm(card) {
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>

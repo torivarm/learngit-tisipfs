@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lær GitHub – TISIP Fagskole</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="topbar-logo">
+    <!-- GitHub mark (simplified) -->
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+               0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+               -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+               .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
+               -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27
+               .68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+               .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48
+               0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    Lær GitHub
+  </a>
+  <span class="topbar-title">TISIP Fagskole</span>
+  <div class="overall-progress-bar">
+    <div class="bar-track"><div class="bar-fill" id="overall-fill" style="width:0%"></div></div>
+    <span id="overall-label">0%</span>
+  </div>
+</header>
+
+<main class="page-wrapper">
+  <div class="hero">
+    <h1>Lær GitHub fra bunnen av</h1>
+    <p>Et praktisk e-læringsopplegg for deg som er ny til versjonskontroll og GitHub. Gå gjennom delene i rekkefølge.</p>
+  </div>
+
+  <div class="parts-grid" id="parts-grid">
+
+    <a href="del1.html" class="part-card" id="card1">
+      <div class="part-num">Del 1 av 4</div>
+      <h2>Hva er GitHub?</h2>
+      <p>Versjonskontroll, forskjellen på Git og GitHub, og de viktigste begrepene du trenger.</p>
+      <div class="card-progress"><div class="fill" id="prog1" style="width:0%"></div></div>
+    </a>
+
+    <a href="del2.html" class="part-card locked" id="card2">
+      <div class="part-num">Del 2 av 4</div>
+      <h2>GitHub i næringslivet</h2>
+      <p>Hvordan bedrifter bruker GitHub — ikke bare utviklere, men hele organisasjonen.</p>
+      <div class="card-progress"><div class="fill" id="prog2" style="width:0%"></div></div>
+    </a>
+
+    <a href="del3.html" class="part-card locked" id="card3">
+      <div class="part-num">Del 3 av 4</div>
+      <h2>Praktisk: opprette repo og koble til VS Code</h2>
+      <p>Lag ditt første repository og koble det til Visual Studio Code på din egen maskin.</p>
+      <div class="card-progress"><div class="fill" id="prog3" style="width:0%"></div></div>
+    </a>
+
+    <a href="del4.html" class="part-card locked" id="card4">
+      <div class="part-num">Del 4 av 4</div>
+      <h2>Branches og grunnleggende arbeidsflyt</h2>
+      <p>Lær å jobbe med branches, commit, push og pull — slik det gjøres i praksis.</p>
+      <div class="card-progress"><div class="fill" id="prog4" style="width:0%"></div></div>
+    </a>
+
+  </div>
+</main>
+
+<script src="js/progress.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    for (let i = 1; i <= 4; i++) {
+      const done = isPartDone(i);
+      const card = document.getElementById('card' + i);
+      const prog = document.getElementById('prog' + i);
+
+      if (done) {
+        card.classList.remove('locked');
+        card.classList.add('completed');
+        if (prog) prog.style.width = '100%';
+      } else if (i === 1 || isPartDone(i - 1)) {
+        card.classList.remove('locked');
+      }
+    }
+  });
+</script>
+</body>
+</html>
