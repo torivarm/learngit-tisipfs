@@ -5,6 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Del 2 – GitHub i næringslivet | Lær GitHub</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ===== Rolle-kort (scenario cards) ===== */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: .75rem;
+      margin: 1rem 0;
+    }
+
+    .role-card {
+      background: var(--gray-100);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: .9rem 1rem;
+      cursor: pointer;
+      transition: all .2s;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font);
+    }
+
+    .role-card:hover:not(.open) { border-color: var(--blue); transform: translateY(-2px); }
+
+    .role-card .role-icon { font-size: 1.6rem; display: block; margin-bottom: .4rem; }
+    .role-card .role-title { font-weight: 700; font-size: .95rem; color: var(--gray-900); }
+    .role-card .role-hint  { font-size: .82rem; color: var(--gray-600); margin-top: .15rem; }
+
+    .role-card .role-detail {
+      display: none;
+      margin-top: .75rem;
+      font-size: .88rem;
+      color: var(--gray-900);
+      border-top: 1px solid var(--gray-200);
+      padding-top: .65rem;
+      line-height: 1.55;
+    }
+
+    .role-card.open { border-color: var(--blue); background: var(--blue-bg); }
+    .role-card.open .role-detail { display: block; }
+
+    /* ===== Flyt-diagram (workflow steps) ===== */
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin: 1rem 0;
+      counter-reset: flow;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: .85rem;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: .75rem 1rem;
+      font-size: .93rem;
+    }
+
+    .flow-step .step-num {
+      counter-increment: flow;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-size: .78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-step .step-body { line-height: 1.5; }
+    .flow-step .step-body strong { display: block; margin-bottom: .15rem; }
+
+    /* ===== Feature-kort (GitHub-funksjoner) ===== */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      margin: 1rem 0;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--gray-100);
+      border-left: 3px solid var(--blue);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: .75rem 1rem;
+      font-size: .93rem;
+    }
+
+    .feature-item .feat-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .feature-item .feat-body strong { display: block; margin-bottom: .2rem; }
+
+    @media (max-width: 600px) {
+      .role-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
@@ -30,25 +134,609 @@
 </header>
 
 <main class="page-wrapper">
+
   <div class="part-header">
     <div class="part-badge">Del 2 av 4</div>
     <h1>GitHub i næringslivet</h1>
-    <p class="lead">Kommer snart. Fullfør Del 1 først!</p>
+    <p class="lead">GitHub er ikke bare for programmerere. Se hvordan hele organisasjoner bruker det i hverdagen — fra prosjektledere til designere.</p>
   </div>
-  <div class="card">
-    <p>Denne delen er under utvikling og vil snart være tilgjengelig.</p>
+
+  <!-- Progress dots -->
+  <div class="steps-nav" id="steps-nav">
+    <div class="step-dot active"  title="Introduksjon"></div>
+    <div class="step-dot" title="GitHub Organizations"></div>
+    <div class="step-dot" title="Issues: oppgavelisten"></div>
+    <div class="step-dot" title="Pull Requests: godkjenning"></div>
+    <div class="step-dot" title="GitHub Actions: automatisering"></div>
+    <div class="step-dot" title="Hvem bruker det?"></div>
+    <div class="step-dot" title="Quiz"></div>
+    <div class="step-dot" title="Utforsk en bedrift"></div>
+    <div class="step-dot" title="Avslutning"></div>
   </div>
+
+  <!-- ======================================================
+       SECTION 0 – Introduksjon
+  ====================================================== -->
+  <div class="section-block visible" data-section="0" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">🏢</span> GitHub er ikke bare for utviklere</h2>
+      <p>
+        Mange tror GitHub er et nisje-verktøy bare programmerere bruker.
+        Det stemmer ikke lenger. I dag bruker bedrifter over hele verden GitHub til å
+        <strong>organisere hele arbeidsflyten sin</strong> — fra å planlegge oppgaver til å lansere produkter.
+      </p>
+      <p>
+        Tenk deg en bedrift som lager en nettside. GitHub er stedet der:
+      </p>
+      <ul>
+        <li>Utviklerne skriver og deler kode</li>
+        <li>Designerne kommenterer på endringer og laster opp skisser</li>
+        <li>Prosjektlederen holder oversikt over hva som er gjort og hva som gjenstår</li>
+        <li>Innholdsforfattere redigerer tekster direkte i nettleseren</li>
+        <li>Nye versjoner av nettsiden publiseres automatisk når noe godkjennes</li>
+      </ul>
+      <div class="info-box tip">
+        <strong>Målet med denne delen</strong>
+        Du skal forstå hvilke <em>funksjoner</em> GitHub tilbyr, og hvordan de henger
+        sammen i en arbeidsdag. Vi fokuserer på det praktiske — ikke det tekniske.
+      </div>
+    </div>
+
+    <button class="continue-btn visible">Kom i gang →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 1 – GitHub Organizations
+  ====================================================== -->
+  <div class="section-block" data-section="1" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">🏗️</span> GitHub Organizations: bedriftens felles hjem</h2>
+      <p>
+        Når du oppretter en personlig GitHub-konto, er det bare for deg.
+        Men bedrifter trenger å samle <em>alle</em> prosjektene sine og <em>alle</em> teammedlemmene
+        på ett sted — det løser <strong>GitHub Organizations</strong>.
+      </p>
+
+      <div class="analogy">
+        En GitHub Organization er som et kontorbygg. Du (og kollegaene dine) har
+        egne kontorer (personlige kontoer), men <em>arbeidet</em> skjer i bygget.
+        Bygget eier prosjektmappene, og du kan gi folk ulike nøkler avhengig av hva de trenger tilgang til.
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <span class="feat-icon">📁</span>
+          <div class="feat-body">
+            <strong>Felles repositories</strong>
+            Alle prosjektmapper tilhører organisasjonen — ikke én enkeltperson.
+            Hvis en ansatt slutter, forsvinner ikke arbeidet.
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feat-icon">👥</span>
+          <div class="feat-body">
+            <strong>Team og tilgangsstyring</strong>
+            Du kan lage team (f.eks. «Design», «Backend», «Marketing») og gi dem
+            tilgang til akkurat de repositoriene de trenger — ikke mer.
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feat-icon">🔒</span>
+          <div class="feat-body">
+            <strong>Private repositories</strong>
+            Bedriftens kode kan holdes privat. Bare inviterte medlemmer ser den.
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feat-icon">📊</span>
+          <div class="feat-body">
+            <strong>Innsikt og statistikk</strong>
+            Ledere kan se aktivitet på tvers av alle prosjekter: hvem bidrar,
+            hva er gjort, hva er åpent.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box note">
+        <strong>Kjente eksempler</strong>
+        Microsoft, Google, NASA og Norsk Tipping har alle offentlige GitHub Organizations.
+        Du kan besøke dem og se hva de deler offentlig.
+      </div>
+    </div>
+
+    <button class="continue-btn visible">Neste: Issues →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 2 – Issues
+  ====================================================== -->
+  <div class="section-block" data-section="2" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">📋</span> Issues: mer enn bare feilmeldinger</h2>
+      <p>
+        Et <strong>Issue</strong> er GitHub sin versjon av en oppgave, et diskusjonspunkt
+        eller en feilmelding — knyttet direkte til et prosjekt.
+        Mange sammenligner det med Jira eller Trello, men Issues er integrert rett i
+        der koden bor.
+      </p>
+
+      <div class="analogy">
+        Tenk på Issues som Post-it-lapper hengt opp på en tavle på kontoret —
+        men digitale, søkbare, kommentérbare og direkte koblet til arbeidet som gjøres.
+      </div>
+
+      <p><strong>Hva kan et Issue inneholde?</strong></p>
+      <ul>
+        <li>En beskrivelse av oppgaven eller feilen</li>
+        <li>Kommentarer og diskusjoner fra teammedlemmer</li>
+        <li>Hvem som er ansvarlig (<em>assignee</em>)</li>
+        <li>Etiketter som «bug», «feature request», «design» eller «spørsmål»</li>
+        <li>En kobling til en milestone (en leveranse eller sprint)</li>
+        <li>Referanser til kodeendringer som løser problemet</li>
+      </ul>
+
+      <p>
+        Issues brukes av hele teamet. En designer kan åpne et Issue fordi en knapp ser feil ut.
+        En prosjektleder kan liste opp alt som må være klart til neste sprint.
+        En bruker kan rapportere en feil i et åpent kildekode-prosjekt.
+      </p>
+
+      <div class="info-box tip">
+        <strong>GitHub Projects</strong>
+        GitHub har også et eget Kanban-brett kalt <em>GitHub Projects</em>, der du kan
+        dra Issues fra «Å gjøre» til «Under arbeid» til «Ferdig» — akkurat som i Trello.
+      </div>
+    </div>
+
+    <button class="continue-btn visible">Neste: Pull Requests →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 3 – Pull Requests
+  ====================================================== -->
+  <div class="section-block" data-section="3" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">🔍</span> Pull Requests: slik godkjennes endringer</h2>
+      <p>
+        Ingen seriøs bedrift lar hvem som helst endre produksjonskoden direkte.
+        I stedet brukes <strong>Pull Requests</strong> (PR-er) — en formell prosess
+        for å foreslå, gjennomgå og godkjenne endringer.
+      </p>
+
+      <p>Slik ser en typisk arbeidsflyt ut:</p>
+
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>En utvikler gjør endringer på en egen branch</strong>
+            Hun jobber isolert — uten å påvirke det som er i produksjon.
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Hun åpner en Pull Request</strong>
+            En PR sier: «Jeg har gjort disse endringene — kan noen se over dem?»
+            Hun kan legge til en beskrivelse, knytte den til et Issue, og be om gjennomgang.
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Kollegaer gjennomgår endringene</strong>
+            De kan kommentere linje for linje, godkjenne, eller be om justeringer.
+            Hele diskusjonen er dokumentert.
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Automatiske sjekker kjøres</strong>
+            GitHub kan kjøre tester, sjekke kodekvalitet og verifisere at ingenting brekker.
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong>PR-en godkjennes og slås sammen</strong>
+            Når alt er i orden, merges endringene inn i hoveddelen av prosjektet.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box note">
+        <strong>Ikke bare kode</strong>
+        PR-er brukes også for å gjennomgå endringer i dokumentasjon, nettsideinnhold
+        og konfigurasjonsfiler. Prinsippet er det samme: foreslå → gjennomgå → godkjenn.
+      </div>
+    </div>
+
+    <button class="continue-btn visible">Neste: automatisering →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 4 – GitHub Actions
+  ====================================================== -->
+  <div class="section-block" data-section="4" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">⚙️</span> GitHub Actions: la maskinen gjøre jobben</h2>
+      <p>
+        <strong>GitHub Actions</strong> er GitHub sitt system for automatisering.
+        Du kan sette opp regler som sier: «Hver gang noen pusher kode,
+        kjør disse stegene automatisk.»
+      </p>
+
+      <div class="analogy">
+        Tenk på GitHub Actions som en robot-kollega som alltid er på jobb.
+        Hver gang noen leverer en endring, kan roboten automatisk
+        teste at alt fungerer, bygge nettsiden på nytt og publisere den — uten at noen
+        trenger å gjøre det manuelt.
+      </div>
+
+      <p><strong>Eksempler på hva bedrifter automatiserer:</strong></p>
+      <ul>
+        <li><strong>Testing:</strong> kjør alle tester automatisk — ingen feil slip gjennom uten varsel</li>
+        <li><strong>Bygging:</strong> kompiler og pakkjør applikasjonen klar til levering</li>
+        <li><strong>Publisering:</strong> send ny versjon av nettsiden live med én merge</li>
+        <li><strong>Varsling:</strong> send melding til Slack når noe publiseres eller en test feiler</li>
+        <li><strong>Sikkerhet:</strong> sjekk om koden inneholder kjente sikkerhetshull</li>
+      </ul>
+
+      <div class="info-box good">
+        <strong>Resultatet i praksis</strong>
+        En endring som i gamle dager tok en time å teste, bygge og publisere manuelt,
+        kan nå skje på under to minutter — og alltid på samme måte, uten menneskelige feil.
+        Dette kalles gjerne <em>CI/CD</em> (kontinuerlig integrasjon og levering).
+      </div>
+    </div>
+
+    <button class="continue-btn visible">Neste: hvem bruker GitHub? →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 5 – Roller: hvem bruker GitHub i en bedrift?
+  ====================================================== -->
+  <div class="section-block" data-section="5" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">👩‍💼</span> Hvem bruker GitHub i en bedrift?</h2>
+      <p>
+        Her er fem ulike roller og et konkret eksempel på hva de bruker GitHub til.
+        <strong>Klikk på hvert kort</strong> for å se eksemplet.
+      </p>
+
+      <div class="role-grid" id="role-grid">
+
+        <button class="role-card" onclick="toggleRole(this)">
+          <span class="role-icon">💻</span>
+          <div class="role-title">Utvikler</div>
+          <div class="role-hint">Klikk for å se eksempel</div>
+          <div class="role-detail">
+            Anders skriver ny funksjonalitet på en egen branch. Han lager commits underveis,
+            åpner en Pull Request og ber en kollega se over. Når PR-en godkjennes,
+            kjøres testene automatisk og koden merges inn. Alt er dokumentert og sporbart.
+          </div>
+        </button>
+
+        <button class="role-card" onclick="toggleRole(this)">
+          <span class="role-icon">🎨</span>
+          <div class="role-title">Designer</div>
+          <div class="role-hint">Klikk for å se eksempel</div>
+          <div class="role-detail">
+            Ingrid åpner et Issue med skjermbilder av en knapp som ser feil ut på mobil.
+            Hun kommenterer direkte på PR-en der endringen ble gjort, og godkjenner
+            den visuelle løsningen når utvikleren har justert den.
+          </div>
+        </button>
+
+        <button class="role-card" onclick="toggleRole(this)">
+          <span class="role-icon">📌</span>
+          <div class="role-title">Prosjektleder</div>
+          <div class="role-hint">Klikk for å se eksempel</div>
+          <div class="role-detail">
+            Kari bruker GitHub Projects til å ha oversikt over alle Issues i pågående sprint.
+            Hun ser hvem som jobber med hva, hva som er ferdig, og hva som blokkerer fremdriften —
+            alt uten å avbryte noen med møter eller e-post.
+          </div>
+        </button>
+
+        <button class="role-card" onclick="toggleRole(this)">
+          <span class="role-icon">✍️</span>
+          <div class="role-title">Innholdsforfatter</div>
+          <div class="role-hint">Klikk for å se eksempel</div>
+          <div class="role-detail">
+            Lars redigerer en tekstfil direkte i nettleseren på GitHub — uten å installere noe.
+            Han committer endringen, og en kollega gjennomgår den i en PR.
+            Når den godkjennes, publiseres den oppdaterte teksten automatisk på nettsiden.
+          </div>
+        </button>
+
+        <button class="role-card" onclick="toggleRole(this)">
+          <span class="role-icon">🔧</span>
+          <div class="role-title">Driftsansvarlig / DevOps</div>
+          <div class="role-hint">Klikk for å se eksempel</div>
+          <div class="role-detail">
+            Silje setter opp GitHub Actions-arbeidsflyter som automatisk tester og publiserer
+            nye versjoner av applikasjonen. Hun konfigurerer varsler til Slack og sikrer at
+            ingen kode kan nå produksjon uten godkjenning fra minst to personer.
+          </div>
+        </button>
+
+      </div>
+
+      <div class="info-box good" id="roles-done-msg" style="display:none">
+        <strong>Du har sett alle rollene!</strong>
+        Legg merke til at GitHub binder alle disse rollene sammen i én felles arbeidsflyt.
+        Ingen trenger å sende filer på e-post eller huske hvem som hadde den nyeste versjonen.
+      </div>
+    </div>
+
+    <button class="continue-btn" id="roles-continue">Quiz: test deg selv →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 6 – Quiz
+  ====================================================== -->
+  <div class="section-block" data-section="6" data-trigger="quiz">
+
+    <!-- Spørsmål 1 -->
+    <div class="quiz-block" id="q1">
+      <div class="quiz-label">Quiz — Spørsmål 1 av 3</div>
+      <h3>Hva er en GitHub Organization?</h3>
+      <div class="quiz-options">
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Et forum er et diskusjonsforum på nettet. En GitHub Organization er noe helt annet — det er bedriftens felles hjem på GitHub, med repositories, team og tilgangsstyring.">
+          <span class="opt-letter">A</span>
+          Et offentlig forum der GitHub-brukere diskuterer programmeringstips
+        </button>
+        <button class="quiz-option"
+          data-correct="true"
+          data-feedback="Akkurat! En <strong>GitHub Organization</strong> er en bedriftskonto som samler alle teamets repositories under ett tak. Du kan styre hvem som har tilgang til hva, lage team og holde koden privat.">
+          <span class="opt-letter">B</span>
+          En bedriftskonto som samler teamets repositories og styrer tilganger
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Det er ikke riktig — en Organization er ikke en type commit. Det er en kontostruktur for bedrifter og team på GitHub.">
+          <span class="opt-letter">C</span>
+          En spesiell type commit som er godkjent av en leder
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Nei — GitHub har riktignok et nettbasert koderedigeringsverktøy (github.dev), men det er ikke det samme som en Organization.">
+          <span class="opt-letter">D</span>
+          Et verktøy for å skrive kode direkte i nettleseren
+        </button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Spørsmål 2 -->
+    <div class="quiz-block" id="q2" style="display:none">
+      <div class="quiz-label">Quiz — Spørsmål 2 av 3</div>
+      <h3>Prosjektlederen Kari vil ha oversikt over alle oppgavene i neste sprint uten å sende e-poster. Hvilken GitHub-funksjon bruker hun?</h3>
+      <div class="quiz-options">
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="En <strong>Pull Request</strong> er for å gjennomgå og godkjenne kodeendringer, ikke for å planlegge og organisere oppgaver på tvers av teamet.">
+          <span class="opt-letter">A</span>
+          Pull Requests
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="<strong>GitHub Actions</strong> er for automatisering — å kjøre tester og publisere kode automatisk. Det er ikke et planleggingsverktøy.">
+          <span class="opt-letter">B</span>
+          GitHub Actions
+        </button>
+        <button class="quiz-option"
+          data-correct="true"
+          data-feedback="Riktig! <strong>Issues</strong> og <strong>GitHub Projects</strong> (Kanban-brettet) gir prosjektlederen full oversikt: hvem jobber med hva, hva er ferdig, og hva er blokkert — alt samlet på ett sted.">
+          <span class="opt-letter">C</span>
+          Issues og GitHub Projects
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="En <strong>branch</strong> er en parallell versjon av koden for å eksperimentere eller jobbe isolert. Det er ikke et oppgavehåndteringsverktøy.">
+          <span class="opt-letter">D</span>
+          Branches
+        </button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <!-- Spørsmål 3 -->
+    <div class="quiz-block" id="q3" style="display:none">
+      <div class="quiz-label">Quiz — Spørsmål 3 av 3</div>
+      <h3>Hva er hovedformålet med en Pull Request i en bedrift?</h3>
+      <div class="quiz-options">
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="En Pull Request handler om kode og endringer — ikke om økonomi. «Pull» refererer til å hente inn (merge) endringer, ikke til penger.">
+          <span class="opt-letter">A</span>
+          Å be om utbetaling for arbeid utført på prosjektet
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="Å kopiere kode er ikke formålet med en PR. En <em>fork</em> eller <em>clone</em> brukes til det. En PR er for å <em>foreslå endringer</em> og få dem gjennomgått.">
+          <span class="opt-letter">B</span>
+          Å lage en kopi av andres kode til eget bruk
+        </button>
+        <button class="quiz-option"
+          data-correct="false"
+          data-feedback="GitHub Actions tar seg av automatisk sikkerhetskopiering og testing — ikke Pull Requests. En PR er en menneskelig prosess for gjennomgang.">
+          <span class="opt-letter">C</span>
+          Å lage en automatisk sikkerhetskopi av repositoryet
+        </button>
+        <button class="quiz-option"
+          data-correct="true"
+          data-feedback="Helt riktig! En <strong>Pull Request</strong> er en formell forespørsel om å flette inn endringer. Den gir kollegaer mulighet til å <em>gjennomgå, kommentere og godkjenne</em> før endringen når produksjon. Det sikrer kvalitet og sporbarhet.">
+          <span class="opt-letter">D</span>
+          Å foreslå endringer som kollegaer kan gjennomgå og godkjenne
+        </button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <button class="continue-btn" id="quiz-continue">Neste: utforsk en bedrift →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 7 – Klikk-oppgave: utforsk en bedrifts GitHub
+  ====================================================== -->
+  <div class="section-block" data-section="7" data-trigger="task">
+
+    <div class="click-task">
+      <div class="task-label">Klikk-oppgave</div>
+      <h3>Utforsk en ekte bedrift på GitHub</h3>
+      <p style="margin-bottom:.75rem; font-size:.95rem; color:var(--gray-600)">
+        Nå skal du se på GitHub-kontoen til en ekte, stor bedrift. Åpne lenken i en ny fane.
+      </p>
+      <ol>
+        <li>
+          Gå til <a href="https://github.com/microsoft" target="_blank" rel="noopener">
+            github.com/microsoft
+          </a> — Microsofts GitHub Organization.
+        </li>
+        <li>
+          Se på antall <strong>repositories</strong> øverst. Microsoft har tusenvis av dem.
+          Hva heter noen av de mest populære? (Hint: se etter <em>VS Code</em>.)
+        </li>
+        <li>
+          Finn repositoryet <strong>vscode</strong> og klikk på det.
+          Se på fanen <em>Issues</em> — hvor mange åpne Issues er det?
+        </li>
+        <li>
+          Klikk på fanen <em>Pull requests</em> i vscode-repositoryet.
+          Les tittelen på en av de åpne PR-ene. Gir beskrivelsen mening?
+        </li>
+        <li>
+          Gå tilbake til <a href="https://github.com/microsoft" target="_blank" rel="noopener">github.com/microsoft</a>
+          og klikk på <em>People</em> — se hvor mange ansatte som er offentlig tilknyttet organisasjonen.
+        </li>
+      </ol>
+      <button class="task-confirm-btn">Jeg har utforsket Microsoft på GitHub ✓</button>
+      <div class="task-done-msg" style="display:none">
+        Bra! Du har nå sett en ekte bedrifts GitHub Organization med tusenvis av prosjekter,
+        titusenvis av Issues og hundrevis av bidragsytere.
+      </div>
+    </div>
+
+    <button class="continue-btn">Neste: oppsummering →</button>
+  </div>
+
+  <!-- ======================================================
+       SECTION 8 – Oppsummering
+  ====================================================== -->
+  <div class="section-block" data-section="8" data-trigger="btn">
+
+    <div class="card">
+      <h2><span class="icon">🎉</span> Del 2 fullført!</h2>
+      <p>Her er det du har lært i denne delen:</p>
+      <ul>
+        <li><strong>GitHub Organizations</strong> samler alle teamets prosjekter og styrer hvem som har tilgang til hva.</li>
+        <li><strong>Issues</strong> er bedriftens digitale oppgaveliste — brukt av alle roller, ikke bare utviklere.</li>
+        <li><strong>Pull Requests</strong> sikrer at ingen endring når produksjon uten gjennomgang og godkjenning.</li>
+        <li><strong>GitHub Actions</strong> automatiserer testing, bygging og publisering — og sparer tid.</li>
+        <li>GitHub brukes av utviklere, designere, prosjektledere, innholdsforfattere og driftsansvarlige.</li>
+      </ul>
+
+      <div class="info-box good">
+        <strong>Klar for Del 3!</strong>
+        Nå er det tid for å prøve det selv. I Del 3 oppretter du ditt første GitHub-repository
+        og kobler det til Visual Studio Code på din maskin.
+      </div>
+    </div>
+
+    <button class="continue-btn visible" id="finish-btn">Fullfør Del 2 og gå videre →</button>
+  </div>
+
+  <!-- ===== NAVIGASJON ===== -->
   <div class="part-nav">
     <a href="del1.html" class="nav-btn prev">← Del 1: Hva er GitHub?</a>
-    <a href="del3.html" class="nav-btn next" id="next-btn">Del 3: Praktisk →</a>
+    <a href="del3.html" class="nav-btn next" id="next-btn">Del 3: Opprette repo og VS Code →</a>
   </div>
+
 </main>
 
 <script src="js/progress.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/reveal.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  if (isPartDone(2)) document.getElementById('next-btn').classList.add('unlocked');
+  initReveal(2);
+
+  // ---- Rolle-kort: spor at alle er åpnet ----
+  const roleCards = document.querySelectorAll('.role-card');
+  const rolesContinue = document.getElementById('roles-continue');
+  const rolesDoneMsg  = document.getElementById('roles-done-msg');
+  const openedRoles   = new Set();
+
+  roleCards.forEach(card => {
+    card.addEventListener('click', () => {
+      openedRoles.add(card.querySelector('.role-title').textContent);
+      if (openedRoles.size >= roleCards.length) {
+        rolesDoneMsg.style.display = 'block';
+        rolesContinue.classList.add('visible');
+      }
+    });
+  });
+
+  // Vis fortsett-knapp etter 20 sek uansett
+  setTimeout(() => {
+    if (document.querySelector('[data-section="5"].visible')) {
+      rolesContinue.classList.add('visible');
+    }
+  }, 20000);
+
+  // ---- Quiz-kjeding ----
+  const q1 = document.getElementById('q1');
+  const q2 = document.getElementById('q2');
+  const q3 = document.getElementById('q3');
+  const quizSection   = document.querySelector('[data-section="6"]');
+  const quizContinue  = document.getElementById('quiz-continue');
+
+  q1.addEventListener('quiz:answered', () => {
+    setTimeout(() => {
+      q2.style.display = 'block';
+      q2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 800);
+  });
+
+  q2.addEventListener('quiz:answered', () => {
+    setTimeout(() => {
+      q3.style.display = 'block';
+      q3.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 800);
+  });
+
+  q3.addEventListener('quiz:answered', () => {
+    setTimeout(() => {
+      quizContinue.classList.add('visible');
+      quizSection.dispatchEvent(new CustomEvent('quiz:answered', { detail: { correct: true }, bubbles: true }));
+    }, 800);
+  });
+
+  // ---- Avslutt-knapp ----
+  document.getElementById('finish-btn').addEventListener('click', () => {
+    markPartDone(2);
+    document.getElementById('next-btn').classList.add('unlocked');
+  });
+
+  if (isPartDone(2)) {
+    document.getElementById('next-btn').classList.add('unlocked');
+  }
 });
+
+function toggleRole(card) {
+  card.classList.toggle('open');
+}
 </script>
 </body>
 </html>
